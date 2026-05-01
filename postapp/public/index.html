@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instok Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-logo">
+      <span class="logo-icon">📱</span>
+      <span class="logo-text">Instok Chat</span>
+    </div>
+    <div class="navbar-right">
+      <div class="search-bar-nav">
+        <input id="searchInput" class="search-input-nav" placeholder="🔍 Search users...">
+        <button class="search-btn-nav" onclick="searchUser()">Search</button>
+      </div>
+      <div id="report-button-container" class="nav-report-container"></div>
+      <div id="user-info" class="user-info"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="main-container">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- AUTH SECTION -->
+    <div id="auth-section" class="card auth-card">
+      <h3>Welcome</h3>
+      <input id="username" class="form-input" placeholder="Username">
+      <input id="password" class="form-input" type="password" placeholder="Password">
+      <button class="btn btn-primary" onclick="signup()">Sign Up</button>
+      <button class="btn btn-secondary" onclick="login()">Login</button>
+    </div>
+
+    <!-- SEARCH RESULTS SIDEBAR -->
+    <div id="results" class="search-results"></div>
+    <div id="report-panel" class="card report-card" style="display: none;">
+      <h3>Client Reports</h3>
+      <div id="reports-list" class="reports-list">
+        <div class="report-empty">No reports yet.</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FEED -->
+  <main class="feed-container">
+    <!-- CREATE POST -->
+    <div class="card post-composer" id="post-section" style="display: none;">
+      <div class="post-header">
+        <div class="avatar">👤</div>
+        <textarea id="postText" class="post-textarea" placeholder="What's on your mind?"></textarea>
+      </div>
+      <div class="post-actions">
+        <button class="btn btn-primary btn-block" onclick="addPost()">Post</button>
+      </div>
+    </div>
+
+    <div class="card profile-card" id="profile-section" style="display: none;">
+      <div class="profile-header-row">
+        <div>
+          <h3 id="profile-title"></h3>
+          <p id="profile-subtitle"></p>
+        </div>
+        <div class="profile-actions">
+          <button id="chat-btn" class="btn btn-secondary" onclick="openChat()">Chat</button>
+          <button class="btn btn-link" onclick="backToFeed()">Back to feed</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chat-card" id="chat-section" style="display: none;">
+      <div class="chat-header-row">
+        <h3 id="chat-header"></h3>
+        <button class="btn btn-link" onclick="closeChat()">Close</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-row">
+        <input id="chat-input" class="form-input" placeholder="Write a message..." />
+        <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+      </div>
+    </div>
+
+    <!-- FEED -->
+    <div id="feed" class="feed"></div>
+  </main>
+
+  <!-- GROUPS SIDEBAR -->
+  <aside class="groups-sidebar">
+    <div class="card groups-card">
+      <h3>Groups</h3>
+      <div class="group-form-row">
+        <input id="group-name-input" class="form-input" placeholder="Group name" />
+        <input id="group-password-input" class="form-input" type="password" placeholder="Password" />
+        <button class="btn btn-primary btn-block" onclick="createGroup()">Create Group</button>
+      </div>
+      <div class="group-search-row">
+        <input id="group-search-input" class="form-input" placeholder="Search groups..." oninput="searchGroups()" />
+      </div>
+      <div id="owner-admin-panel" class="owner-admin-panel" style="display: none;">
+        <h4>Owner controls</h4>
+        <button class="btn btn-secondary btn-block" onclick="banUser()">Ban User</button>
+        <button class="btn btn-secondary btn-block" onclick="unbanUser()">Unban User</button>
+      </div>
+      <div id="group-message" class="group-message"></div>
+      <div id="groups-list" class="groups-list"></div>
+      <div id="group-chat-section" class="group-chat-card" style="display: none;">
+        <div class="group-chat-header-row">
+          <h4 id="group-chat-title">Group chat</h4>
+        </div>
+        <div id="group-chat-messages" class="group-chat-messages"></div>
+        <div id="group-chat-error" class="group-chat-error"></div>
+        <div class="group-chat-input-row">
+          <input id="group-chat-input" class="form-input" placeholder="Write a group message..." />
+          <button class="btn btn-primary" onclick="sendGroupChatMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
